@@ -1,0 +1,13 @@
+[build]
+  # Specify the folder where your serverless function is located
+  functions = "netlify/functions" 
+
+# --- Rewrite Rule ---
+[[redirects]]
+  # Intercept all requests to the old path
+  from = "/api.php" 
+  # Route the request to the new Node.js function
+  to = "/.netlify/functions/api-handler" 
+  # Use 200 to keep the URL looking clean for the client-side code (proxy)
+  status = 200 
+  force = true

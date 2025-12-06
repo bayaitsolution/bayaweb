@@ -1,0 +1,30 @@
+[
+    {
+        "id": "6932bb0a6066d",
+        "author_name": "Abrham Girma Fertewhal",
+        "comment_text": "Ye KUle lij",
+        "rating": 1,
+        "created_at": "2025-12-05 11:59:22"
+    },
+    {
+        "id": "6932baf6813c1",
+        "author_name": "Abel Birhane",
+        "comment_text": "wow",
+        "rating": 4,
+        "created_at": "2025-12-05 11:59:02"
+    },
+    {
+        "id": "6932bae6235d3",
+        "author_name": "Birrhanuu Daajanee",
+        "comment_text": "kaayi tii rafii",
+        "rating": 2,
+        "created_at": "2025-12-05 11:58:46"
+    },
+    {
+        "id": "6932babe312ce",
+        "author_name": "Yonas Zewge",
+        "comment_text": "what a company,",
+        "rating": 5,
+        "created_at": "2025-12-05 11:58:06"
+    }
+]

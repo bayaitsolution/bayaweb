@@ -1,0 +1,631 @@
+<!doctype html>
+
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width-device-width , initial-scale=1.0"
+
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<!--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1Gg4b3f3zK5uH6b5p5p5z5w5e5y5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g5h5j5i5f5g
+--><script src="https://cdn.tailwindcss.com"></script>
+<title> BAYA Digital  </title>
+
+<style>
+            html{
+                scroll-behavior: smooth;
+            }
+
+
+/* Style for the rating stars input (CSS required for interactive selection) */
+.rating-stars {
+    display: inline-block;
+    direction: rtl; /* Stars are right-to-left for easier CSS styling */
+}
+.rating-stars input {
+    display: none;
+}
+.rating-stars label {
+    color: #ccc; /* Empty star color */
+    font-size: 2rem; /* Size of the stars */
+    padding: 0 0.1rem;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+/* Fill stars on hover/selection */
+.rating-stars input:checked ~ label,
+.rating-stars label:hover,
+.rating-stars label:hover ~ label {
+    color: #facc15; /* Filled star color (Tailwind yellow-400) */
+}
+/* Style for displayed stars (read-only) */
+.display-star {
+    color: #facc15; /* Filled star color */
+    font-size: 1.25rem;
+    line-height: 1;
+}
+.display-star-empty {
+    color: #ccc; /* Empty star color */
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+    @keyframes  slide-right-in{
+        0%{
+                 transform:translateX(100%);
+                 opacity:0;
+        }
+        100%{
+            transform:translateX(0);
+            opacity: 1;
+        }
+    }
+    .animate-slide-from-right{
+        animation:slide-right-in 1.2s ease-out forwards;
+    }
+
+    /* 1. Define the custom animation sequence */
+    @keyframes slide-left-in {
+        /* Start position: 100% of its own width off the screen to the LEFT, and invisible */
+        0% {
+            transform: translateX(-100%); 
+            opacity: 0;
+        }
+        /* End position: Normal position, fully visible */
+        100% {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+    
+    /* 2. Create a reusable class to apply the animation */
+    .animate-slide-from-left {
+        /* Use the keyframes: name | duration | timing-function | fill-mode */
+        animation: slide-left-in 1.2s ease-out forwards; 
+    }
+
+    /* * Defining the @keyframes for the 'subtle-shake' animation.
+     * This block must be present for the animation to work.
+     */
+    @keyframes subtle-shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-3px) rotate(-1.5deg); } /* Increased shake distance/rotation */
+        75% { transform: translateX(3px) rotate(1.5deg); }  /* Increased shake distance/rotation */
+    }
+
+    .shaking-text {
+        /* Calling the animation and setting it to repeat infinitely */
+        animation: subtle-shake 0.9s ease-in-out infinite; /* Reduced time for a faster, more noticeable shake */
+        /* Use !important on the specific property to guarantee it overrides any conflicts */
+        animation: subtle-shake 0.7s ease-in-out infinite !important;
+    }
+
+</style>
+
+</head>
+
+
+<section class="bg-white ">
+
+<nav class="fixed top-0 w-full bg-gray-800 p-4 flex justify-between 
+                  items-center z-50">
+            <div class="flex items-center space-x-3">
+    
+    <img src="baya..jpg" alt="BAYA Logo" 
+    class="w-8 h-8 rounded-full object-cover">
+    
+    <a href="#Home" class="text-xl font-bold text-white hover:text-gray-300">
+        BAYA Digital</a>
+</div>
+           <!-- <a href="#" class="text-xl font-bold text-white hover:text-gray-300">BAYA DIGITAL</a> -->
+            
+            <button id="menu-button" class="text-white text-2xl md:hidden focus:outline-none p-0">
+    <span id="menu-icon">&#9776;</span> </button>
+            
+            <div id="nav-menu" class="hidden md:flex md:space-x-6">
+                <a href="#Home" class="text-white hover:text-blue-400 transition duration-300">Home</a>
+                <a href="#About" class="text-white hover:text-blue-400 transition duration-300">About</a>
+                <a href="#Services" class="text-white hover:text-blue-400 transition duration-300">Services</a>
+                <a href="#Contact-section" class="text-white hover:text-blue-400 transition duration-300">Contact</a>
+            </div>
+
+        </nav>
+</section>
+
+<section class="bg-gray-900 text-center " id="Home">
+
+   <section class="relative bg-gray-50 bg-gray-900 
+   pt-20 md:pt-32 pb-20 overflow-hidden ">
+<div class="shaking-text">
+    <div class="container mx-auto px-6">
+        <div class="flex flex-col md:flex-row
+         items-center justify-between">
+            
+            <div class="w-full md:w-1/2 text-center
+             md:text-left mb-10 md:mb-0">
+                
+                <h1 class="text-5xl md:text-6xl font-extrabold
+                 leading-tight text-orange-100 dark:text-white">
+
+                    <span class="text-blue-600 text-orange-400">Stop Worrying on Your Bussiness <br> </span>  Broken Websites.
+                </h1>
+                
+                <p class="mt-4 text-2xl text-white  max-w-lg
+                 mx-auto md:mx-0
+                 font-bold
+
+                 ">
+
+                    WE are the partner that builds the FLAWLESS WEBSITE  and engineers the HIGH-CONVERTING SOCIAL MEDIA FUNNEL that actually gets results.
+
+                </p>
+                
+                <div class="mt-8 flex flex-col sm:flex-row justify-center 
+                md:justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                
+                </div>
+            </div>
+
+        <div class="w-full md:w-1/2 flex justify-center md:justify-end">
+    
+    <div class="relative w-full max-w-lg">
+        
+        <img 
+            src="computer.jpg" 
+            alt="BAYA Agency Social Media and Web Development Mockup" 
+            class="w-full h-auto rounded-xl shadow-2xl transition duration-500 transform hover:scale-105"
+        >
+        
+    </div>
+</div>
+
+        </div>
+    </div>
+<br> 
+<a href="#Contact-section" class="bg-gray-400 bg-red text-black font-bold
+                                            py-3 px-8 rounded-lg transition duration-300 text-center
+                                            hover:bg-orange-600
+                                            text-3xl
+                                            p-10
+    shaking-text"> ምርጫዎ ያርጉን !!! </a>
+   </div>    
+
+   
+</section>
+</section>
+       
+<section class="p-8 bg-black" id="Services">
+    
+    <div class="flex flex-col md:flex-row justify-center space-y-6 md:space-y-0 md:space-x-6 max-w-7xl mx-auto">
+        
+        <div 
+            class="w-full md:w-1/3 min-h-64 rounded-xl 
+            shadow-lg bg-cover bg-top flex items-center 
+            justify-center text-white "
+            style="background-image: url('logo.jpg');"
+        >
+        </div>
+        
+        <div class="w-full md:w-1/3 rounded-xl shadow-lg 
+        overflow-hidden bg-gray-800 flex items-center
+         justify-center min-h-64">
+            <div class="aspect-w-16 aspect-h-9 w-full">
+
+            <!--  FOR OUR YOUTUBE 
+                <iframe 
+                    width="100%" 
+                    height="100%" 
+                    src="https://www.youtube.com/embed/YOUR_VIDEO_ID" 
+                    frameborder="0" 
+                    allowfullscreen
+                    class="object-cover"
+
+                ></iframe> -->
+
+<video width="100%" height="auto" controls
+class="w-full h-full object-cover rounded-xl">
+<source
+ src="AntiguaArchTL.mp4" type="video/mp4">
+</video>
+
+            </div>
+        </div>
+        
+        <div class="w-full md:w-1/3 p-6 rounded-xl shadow-lg
+         bg-black  min-h-64">
+            <h3 class="text-2xl font-bold text-gray-100 mb-3">Text Content</h3>
+            <p class="text-orange-100">
+               " We are here to help you take your bussiness Radically high. 
+            </p>
+            <button class="mt-4 bg-indigo-500 hover:bg-indigo-600 text-white py-2 px-4 rounded transition duration-300">
+                Read More
+            </button>
+        </div>
+        
+    </div>
+</section>
+
+<section id="About" class="py-16 bg-black">
+    <div class="container mx-auto px-4">
+        
+        <div class="bg-gray-900 text-white p-10 rounded-xl shadow-2xl 
+        max-w-4xl mx-auto hover:shadow-gray-700 transition duration-300">
+            
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-6 text-orange-400">
+                We don't just send traffic; we optimize the destination.
+            </h2>
+            
+            <p class="text-lg leading-relaxed border-t border-gray-700 pt-6">
+                **BAYA** is where strategic social media meets flawless digital engineering. 
+                We were founded on the belief that a great marketing campaign deserves an even better destination. 
+                Unlike agencies that hand off traffic to an untested website, we deliver a **complete, optimized funnel**. 
+                We meticulously design and execute high-performance **SMMA** strategies to attract your perfect client, 
+                then ensure they land on a beautiful, custom-built website that we code for speed and conversion. 
+                We don't just generate leads; we build the **infrastructure** that turns those leads into long-term revenue.
+                 Choose BAYA for a unified digital strategy where every click, post, and pixel works harder for your business.
+            </p>
+            
+        </div>
+    </div>
+</section>
+
+
+<!-- comment section -->
+<section class="bg-black">
+<section class="mx-auto " >
+
+<div class="bg-gray-900 text-white rounded-xl shadow-2xl  px-4
+space-x-6
+        max-w-4xl mx-auto hover:shadow-gray-700 transition duration-300">
+
+        <!-- COMMENT SUBMISSION FORM -->
+        <section class="border border-gray-200 rounded-lg p-6 bg-gray-50">
+            <h2 class="text-3xl  mb-4 text-orange-600 font-extrabold  shaking-text">Leave a Comment</h2>
+            <form id="commentForm" class="space-y-4">
+                <div class="pb-2">
+    <label class="block text-md font-medium text-gray-700 mb-2 ">Your Rating</label>
+    <div class="rating-stars">
+        <!-- Star 5 (must be checked for 'required' validation) -->
+        <input type="radio" id="star5" name="rating" value="5" required />
+        <label for="star5" title="5 stars">&#9733;</label>
+        <!-- Star 4 -->
+        <input type="radio" id="star4" name="rating" value="4" />
+        <label for="star4" title="4 stars">&#9733;</label>
+        <!-- Star 3 -->
+        <input type="radio" id="star3" name="rating" value="3" />
+        <label for="star3" title="3 stars">&#9733;</label>
+        <!-- Star 2 -->
+        <input type="radio" id="star2" name="rating" value="2" />
+        <label for="star2" title="2 stars">&#9733;</label>
+        <!-- Star 1 -->
+        <input type="radio" id="star1" name="rating" value="1" />
+        <label for="star1" title="1 star">&#9733;</label>
+    </div>
+</div>
+                <div>
+                    <label for="author_name" class="text-xl font-bold text-black"">Your Name</label>
+                    <input type="text" id="author_name" name="author_name" required maxlength="100"
+                           class="mt-1 block w-full px-4 py-2 border border-gray-700 rounded-md shadow-sm
+                            focus:ring-indigo-500 text-black
+                            focus:border-indigo-500 transition duration-150 ease-in-out">
+                </div>
+                <div>
+                    <label for="comment_text" class=" text-xl font-bold text-black">Your Comment</label>
+                    <textarea id="comment_text" name="comment_text" rows="4" required
+                              class="mt-1 block w-full px-4 py-2 border border-gray-700 rounded-md 
+                              shadow-sm focus:ring-indigo-500 focus:border-indigo-500
+                              text-black
+                               transition duration-150 ease-in-out"></textarea>
+                </div>
+                <button type="submit" id="submitButton"
+                        class="w-full sm:w-auto inline-flex justify-center py-2 px-6 border border-transparent
+                         rounded-lg shadow-sm text-sm font-medium text-black bg-orange-600
+                         focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 
+                         transition duration-200 ease-in-out transform hover:scale-[1.1] hover:bg-gray-400 ">
+                    Post Comment
+                </button>
+                <div id="messageBox" class="text-sm pt-2"></div>
+            </form>
+        </section>
+
+        <!-- DISPLAY AREA FOR EXISTING COMMENTS -->
+        <section>
+            <h2 class="text-2xl font-bold text-orange-600 mb-6">All Comments (<span id="commentCount">0</span>)</h2>
+            <div id="commentsContainer" class="space-y-6">
+                <!-- Comments will be injected here by JavaScript -->
+            </div>
+            <div id="loadingIndicator" class="text-center py-8 text-indigo-500 hidden">
+                <svg class="animate-spin h-5 w-5 mr-3 inline-block" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" stroke-dasharray="80" stroke-dashoffset="60" stroke-opacity="0.3"></circle>
+                    <path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Loading comments...
+            </div>
+        </section>
+    
+    </div>
+
+</section>
+
+</section>
+
+
+
+
+
+
+
+
+<section id="Contact-section">
+<div class="flex justify-center space-x-6 p-6 bg-black border-t">
+
+<div class="bg-gray-900 text-white rounded-xl shadow-2xl  px-4
+space-x-6
+        max-w-4xl mx-auto hover:shadow-gray-700 transition duration-300">
+
+    <a href="#" target="_blank" 
+       class="text-white hover:text-blue-700 transition duration-300">
+        <i class="fab fa-facebook-f text-3xl"></i>
+    </a>
+
+    <a href="#" target="_blank" 
+       class="text-white hover:text-pink-600 transition duration-300">
+        <i class="fab fa-instagram text-3xl"></i>
+    </a>
+
+    <a href="#" target="_blank" 
+       class="text-white hover:text-black transition duration-300">
+        <i class="fab fa-tiktok text-3xl"></i>
+    </a>
+
+    <a href="#" target="_blank" 
+       class="text-white hover:text-red-600 transition duration-300">
+        <i class="fab fa-youtube text-3xl"></i>
+    </a>
+    
+    <a href="#" target="_blank" 
+       class="text-white hover:text-gray-900 transition duration-300">
+        <i class="fab fa-x-twitter text-3xl"></i>
+    </a>
+
+    <a href="mailto:gmail.com" 
+       class="text-white hover:text-indigo-600 transition duration-300">
+        <i class="fas fa-envelope text-3xl"></i>
+    </a>
+</div>
+</section>
+
+
+<section class="bg-black"> 
+    <div class="bg-gray-900 text-white p-10 rounded-xl 
+shadow-2xl max-w-4xl 
+mx-auto hover:shadow-gray-700
+ transition duration-300">
+    
+    <h3 class="text-3xl font-bold mb-8 text-center text-orange-600">Contact Details</h3>
+
+    <div class="flex flex-col md:flex-row md:space-x-12 space-y-8 md:space-y-0 text-lg">
+        
+        <div class="flex-1 md:border-r md:border-gray-700 md:pr-6 text-center md:text-left">
+            <p class="font-bold text-xl mb-2 text-white">Office Location</p>
+            <p class="font-extrabold text-gray-400">BAYA Digital Headquarters</p>
+            <p class="text-gray-400">Addis Ababa</p>
+            <p class="text-gray-400">Ethiopia</p>
+            </div>
+
+        <div class="flex-1 text-center md:text-left">
+            <p class="font-bold text-xl mb-2 text-white">General Inquiries</p>
+            <p class="text-gray-400">Phone: <a href="tel: +251 " class="hover:text-blue-400 transition duration-200">+251 000000000</a></p>
+            <p class="text-gray-400">Email: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bayaitsolution@gmail.com&su=Inquiry%20from%20BAYA%20Website" class="hover:text-blue-400 transition duration-200">bayaitsolution@gmail.com</a></p>
+            <p class="text-gray-400">Office Hours: Mon - Fri, 9am - 5pm EAT</p>
+            </div>
+        
+    </div>
+</div>
+
+</section>
+ 
+<footer class="text-gray-100 bg-black flex justify-center">
+     <p class="text-orange-600"> Powered by  BAYA IT SOLUTION  &nbsp; &nbsp;  </p>
+  &copy; <span class="year "></span>&nbsp;  BAYA Digital . All rights reserved.
+</footer>
+
+
+
+
+<!-- JS for the MENU BAR-->
+
+<script>
+    const menuButton = document.getElementById('menu-button');
+    const navMenu = document.getElementById('nav-menu');
+
+    menuButton.addEventListener('click', () => {
+        // Toggle the 'hidden' class to show/hide the menu
+        navMenu.classList.toggle('hidden');
+        
+        // Apply mobile-specific styling when the menu is open
+        if (!navMenu.classList.contains('hidden')) {
+            // These classes are critical for mobile display:
+            // 1. Position: absolute top-16 left-0 w-full (Drops it below the header)
+            // 2. Layout: flex flex-col (Stacks links vertically)
+            // 3. Style: bg-gray-700 py-2 (Sets the menu background and minimal padding)
+            
+            navMenu.classList.add('flex', 'flex-col', 'absolute', 'top-16', 'left-0', 'w-full', 'bg-gray-700', 'py-2');
+            navMenu.classList.remove('md:flex'); 
+        } else {
+            // Remove mobile styling when closed
+            navMenu.classList.remove('flex', 'flex-col', 'absolute', 'top-16', 'left-0', 'w-full', 'bg-gray-700', 'py-2');
+            navMenu.classList.add('md:flex');
+        }
+    });
+</script>
+
+<!-- JS for  COPYRIGHT YEAR counter-->
+<script>
+  document.querySelector(".year").innerHTML = new Date().getFullYear();
+</script>
+
+</section>
+
+<script>
+// --- Configuration ---
+// !!! IMPORTANT: Update this URL to match your XAMPP location !!!
+const API_ENDPOINT = '/.netlify/functions/api-handler'; 
+
+// --- DOM Elements ---
+const commentForm = document.getElementById('commentForm');
+const commentsContainer = document.getElementById('commentsContainer');
+const messageBox = document.getElementById('messageBox');
+const submitButton = document.getElementById('submitButton');
+const loadingIndicator = document.getElementById('loadingIndicator');
+const commentCount = document.getElementById('commentCount');
+
+function displayMessage(message, isError = false) {
+    messageBox.innerHTML = message;
+    messageBox.className = `text-sm pt-2 ${isError ? 'text-red-600' : 'text-green-600'}`;
+}
+
+// Helper function to generate star HTML based on rating (1-5)
+function generateStars(rating) {
+    const maxRating = 5;
+    let starsHtml = '';
+    for (let i = 1; i <= maxRating; i++) {
+        const starChar = '★'; 
+        // Use different CSS classes for filled vs. empty stars
+        if (i <= rating) {
+            starsHtml += `<span class="display-star">${starChar}</span>`;
+        } else {
+            starsHtml += `<span class="display-star-empty">${starChar}</span>`;
+        }
+    }
+    return starsHtml;
+}
+
+// Renders a single comment object into an HTML string
+function renderComment(comment) {
+    const rating = comment.rating || 0; 
+
+    // **CORE REPLY LOGIC:** Checks for and styles the admin reply
+    const adminReplyHtml = comment.admin_reply_text ? `
+        <div class="mt-4 pt-3 border-t border-gray-200">
+            <p class="font-bold text-sm text-indigo-600 mb-1">Admin Response:</p>
+            <p class="text-gray-700 text-sm p-3 bg-indigo-50 rounded-lg whitespace-pre-wrap shadow-inner">${comment.admin_reply_text}</p>
+        </div>
+    ` : ''; // If no reply exists, it inserts nothing
+
+    return `
+        <div class="p-4 bg-white border border-gray-200 rounded-lg shadow-sm transition duration-300 ease-in-out hover:shadow-md">
+            <div class="flex justify-between items-start mb-2">
+                <p class="font-semibold text-gray-900 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 mr-2 text-indigo-500">
+                        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    ${comment.author_name}
+                </p>
+                <p class="text-xs text-gray-500">${comment.created_at}</p>
+            </div>
+            
+            <!-- Display Rating Stars -->
+            <div class="mb-2">
+                ${generateStars(rating)}
+                <span class="text-sm text-gray-600 ml-2">(${rating} / 5)</span>
+            </div>
+
+            <p class="text-gray-700 whitespace-pre-wrap">${comment.comment_text}</p>
+            ${adminReplyHtml} <!-- Injection point for the reply -->
+        </div>
+    `;
+}
+
+async function fetchComments() {
+    commentsContainer.innerHTML = '';
+    loadingIndicator.classList.remove('hidden');
+    commentCount.textContent = '...';
+
+    try {
+        const response = await fetch(API_ENDPOINT, { method: 'GET', headers: { 'Accept': 'application/json' } });
+        const result = await response.json();
+
+        if (response.ok && result.success && Array.isArray(result.comments)) {
+            commentsContainer.innerHTML = result.comments.map(renderComment).join('');
+            commentCount.textContent = result.comments.length;
+            if (result.comments.length === 0) {
+                commentsContainer.innerHTML = '<p class="text-center text-gray-500 py-4">No reviews yet. Be the first to post!</p>';
+            }
+        } else {
+            displayMessage(`Error loading reviews: ${result.error || response.statusText || 'Server error'}`, true);
+            commentCount.textContent = '0';
+        }
+    } catch (error) {
+        displayMessage('Network error: Could not connect to the API. Check the XAMPP server and API_ENDPOINT.', true);
+        commentCount.textContent = '0';
+    } finally {
+        loadingIndicator.classList.add('hidden');
+    }
+}
+
+async function handleCommentSubmission(event) {
+    event.preventDefault();
+    
+    submitButton.disabled = true;
+    submitButton.textContent = 'Posting...';
+    displayMessage('');
+
+    const formData = new FormData(commentForm);
+    const data = {
+        rating: formData.get('rating'),
+        author_name: formData.get('author_name'),
+        comment_text: formData.get('comment_text')
+    };
+    
+    // Validate all required fields
+    if (!data.author_name || !data.comment_text || !data.rating) {
+        displayMessage('Please fill out all fields and select a rating.', true);
+        submitButton.disabled = false;
+        submitButton.textContent = 'Post Review';
+        return;
+    }
+
+    try {
+        const response = await fetch(API_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+            displayMessage(result.message);
+            commentForm.reset();
+            // Reset star selection display (if using the hidden radio button method)
+            const checkedStar = document.querySelector('.rating-stars input:checked');
+            if (checkedStar) checkedStar.checked = false;
+            
+            fetchComments();
+        } else {
+            displayMessage(`Failed to post: ${result.error || response.statusText || 'Server error.'}`, true);
+        }
+
+    } catch (error) {
+        displayMessage('Network error: Could not submit review.', true);
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Post Review';
+    }
+}
+
+// --- Initialization ---
+commentForm.addEventListener('submit', handleCommentSubmission);
+document.addEventListener('DOMContentLoaded', fetchComments);
+    </script>
+
+
+
+
+</script>
+
+
+
+
+</html>

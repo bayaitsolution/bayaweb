@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAYA ADMIN PANEL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base styles for dark theme */
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #111827; /* Very Dark Background */
+        }
+        
+        /* Animation Definitions */
+        @keyframes subtle-shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px) rotate(-1.5deg); }
+            75% { transform: translateX(3px) rotate(1.5deg); }
+        }
+        
+        /* Shaking Text Class applied to the button */
+        .shaking-text {
+            will-change: transform; 
+            animation: subtle-shake 0.5s ease-in-out infinite; 
+            animation: subtle-shake 0.5s ease-in-out infinite !important;
+        }
+
+        /* Comment List Item Styling */
+        .comment-item { 
+            display: flex; 
+            align-items: flex-start; /* Aligns content to the top */
+            justify-content: space-between; 
+            border-left: 4px solid #f97316; /* Dark Orange accent */
+            background-color: #27272a; /* Dark Gray layer background */
+        }
+        
+        /* Delete Button Hover Effect */
+        .delete-btn { 
+            transition: all 0.2s; 
+        }
+        .delete-btn:hover { 
+            background-color: #b91c1c; 
+            transform: scale(1.05); 
+        }
+        /* Style for displayed stars (read-only) */
+        .display-star-filled {
+            color: #f97316; /* Orange for filled stars */
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+        .display-star-empty {
+            color: #4b5563; /* Darker gray for empty stars */
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+
+<body class="p-4 sm:p-8 min-h-screen flex flex-col items-center">
+
+    <!-- LOGIN OVERLAY -->
+    <div id="loginOverlay" class="fixed inset-0 z-50 bg-gray-900 bg-opacity-95 flex items-center justify-center">
+        <div class="bg-gray-800 p-8 rounded-xl shadow-2xl w-full max-w-sm border border-gray-700 space-y-6">
+            <h2 class="text-2xl font-bold text-white text-center">Admin Login</h2>
+            <input type="password" id="passwordInput" placeholder="Enter Password" class="w-full p-3 rounded-lg bg-gray-700 text-white placeholder-gray-400 focus:ring-2 focus:ring-orange-500 focus:border-transparent transition duration-200">
+            <button id="loginButton" class="w-full py-3 bg-orange-600 text-white font-bold rounded-lg hover:bg-orange-700 transition duration-300">
+                Log In
+            </button>
+            <p id="loginMessage" class="text-sm text-red-400 text-center hidden"></p>
+        </div>
+    </div>
+    
+    <!-- MAIN CONTENT (Admin Panel) -->
+    <div id="adminPanel" class="w-full max-w-5xl p-6 md:p-10 space-y-8 hidden">
+        
+        <!-- HEADER (Logo and Shaking Button) -->
+        <header class="flex justify-between items-center pb-4 border-b border-gray-700">
+            <div class="flex items-center space-x-3">
+                <!-- Simple Logo Section -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-orange-500" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm-7-8a7 7 0 1114 0 7 7 0 01-14 0zM7 9a1 1 0 000 2h6a1 1 0 100-2H7z" clip-rule="evenodd" />
+                </svg>
+                <span class="text-xl font-semibold text-gray-300">Admin Control</span>
+            </div>
+            
+            <!-- Shaking Button -->
+            <a href="#Contact-section" 
+               class="
+                    bg-gray-800 
+                    text-white /* Changed to white for contrast */
+                    font-bold
+                    py-8 px-4
+                    rounded-lg 
+                    transition duration-300 
+                    text-center
+                    text-xl
+                    shadow-lg
+                    hover:bg-orange-700
+                    hover:shadow-xl      
+                    inline-block /* CRUCIAL FIX for <a> shake animation */
+                    shaking-text
+                "> 
+             BAYA DIGITAL</a>
+        </header>
+
+        <!-- Notification Message Box -->
+        <div id="messageBox" class="text-sm pt-2 p-2 rounded-lg font-medium hidden"></div>
+
+        <!-- DISPLAY AREA FOR COMMENTS WITH DELETE BUTTONS -->
+        <section>
+            <h2 class="text-xl font-semibold text-gray-400 mb-4">Current Reviews (<span id="commentCount">0</span>)</h2>
+            <div id="commentsContainer" class="space-y-4">
+                <p class="text-center text-gray-500 py-4">Loading reviews...</p>
+            </div>
+        </section>
+
+    </div>
+    
+    <!-- REPLY MODAL -->
+    <div id="replyModal" class="hidden fixed inset-0 z-50 bg-gray-900 bg-opacity-80 flex items-center justify-center p-4" onclick="if(event.target.id === 'replyModal') closeModal()">
+        <div class="bg-gray-800 w-full max-w-lg rounded-xl shadow-2xl p-6 space-y-4 border border-gray-700">
+            <h3 class="text-xl font-bold text-white border-b border-gray-700 pb-3">Admin Reply</h3>
+            
+            <!-- User Comment Details -->
+            <div class="space-y-2 text-sm">
+                <p class="text-gray-400">ID: <span id="modalCommentId" class="text-orange-400 font-mono"></span></p>
+                <p class="text-gray-400">User: <span id="modalUserName" class="font-semibold text-white"></span></p>
+                <div class="p-3 bg-gray-700 rounded-lg">
+                    <p class="font-medium text-gray-300">Comment:</p>
+                    <p id="modalUserComment" class="text-gray-400 whitespace-pre-wrap"></p>
+                </div>
+            </div>
+
+            <!-- Reply Form -->
+            <form id="replyForm">
+                <label for="replyTextarea" class="block text-sm font-medium text-gray-300 mb-2">Your Reply (leave blank to clear):</label>
+                <textarea id="replyTextarea" rows="4" maxlength="500"
+                          class="w-full p-3 rounded-lg bg-gray-700 text-white placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-transparent transition duration-200 resize-none"></textarea>
+                
+                <div id="modalMessageBox" class="text-sm pt-2 text-center"></div>
+
+                <div class="flex justify-end space-x-3 mt-4">
+                    <button type="button" onclick="closeModal()"
+                            class="py-2 px-4 bg-gray-700 text-gray-300 rounded-lg font-medium hover:bg-gray-600 transition duration-200">
+                        Cancel
+                    </button>
+                    <button type="submit" id="modalSubmitButton"
+                            class="py-2 px-4 bg-orange-600 text-white font-bold rounded-lg hover:bg-orange-700 transition duration-200">
+                        Save Reply
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+
+    <script>
+        // --- CONFIGURATION ---
+     const API_ENDPOINT = '/.netlify/functions/api-handler';
+        const CORRECT_PASSWORD = 'admin123'; // *** CHANGE THIS PASSWORD IMMEDIATELY ***
+
+        // --- GLOBAL STATE ---
+        let currentCommentId = null; // Stores the ID of the comment currently being replied to.
+
+        // --- DOM Elements ---
+        const commentsContainer = document.getElementById('commentsContainer');
+        const messageBox = document.getElementById('messageBox');
+        const commentCount = document.getElementById('commentCount');
+        const loginOverlay = document.getElementById('loginOverlay');
+        const adminPanel = document.getElementById('adminPanel');
+        const passwordInput = document.getElementById('passwordInput');
+        const loginButton = document.getElementById('loginButton');
+        const loginMessage = document.getElementById('loginMessage');
+
+        // Modal Elements
+        const replyModal = document.getElementById('replyModal');
+        const replyForm = document.getElementById('replyForm');
+        const replyTextarea = document.getElementById('replyTextarea');
+        const modalSubmitButton = document.getElementById('modalSubmitButton');
+        const modalMessageBox = document.getElementById('modalMessageBox');
+        // --- END DOM Elements ---
+
+        // --- AUTHENTICATION LOGIC ---
+        function attemptLogin() {
+            if (passwordInput.value === CORRECT_PASSWORD) {
+                loginOverlay.classList.add('hidden');
+                adminPanel.classList.remove('hidden');
+                fetchComments(); // Load data only after successful login
+            } else {
+                loginMessage.textContent = 'Incorrect password. Try again.';
+                loginMessage.classList.remove('hidden');
+                passwordInput.value = '';
+            }
+        }
+        
+        loginButton.addEventListener('click', attemptLogin);
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') { attemptLogin(); }
+        });
+
+        // --- DISPLAY & UI HELPERS ---
+        function displayMessage(message, isError = false) {
+            messageBox.innerHTML = message;
+            messageBox.classList.remove('hidden', 'bg-red-100', 'text-red-700', 'bg-green-100', 'text-green-700', 'bg-red-900', 'text-red-300', 'bg-green-900', 'text-green-300');
+            
+            if (isError) {
+                // Dark theme colors for error
+                messageBox.classList.add('bg-red-900', 'text-red-300', 'border', 'border-red-700');
+            } else {
+                // Dark theme colors for success
+                messageBox.classList.add('bg-green-900', 'text-green-300', 'border', 'border-green-700');
+            }
+        }
+        
+        // Helper for messages inside the modal
+        function displayModalMessage(message, isError = false) {
+            modalMessageBox.innerHTML = message;
+            modalMessageBox.classList.remove('text-red-400', 'text-green-400', 'hidden');
+            if (!message) {
+                modalMessageBox.classList.add('hidden');
+            } else if (isError) {
+                modalMessageBox.classList.add('text-red-400');
+            } else {
+                modalMessageBox.classList.add('text-green-400');
+            }
+        }
+
+
+        function generateStars(rating) {
+            const maxRating = 5;
+            let starsHtml = '';
+            for (let i = 1; i <= maxRating; i++) {
+                const starChar = '★'; 
+                // Use custom classes for star styling
+                starsHtml += `<span class="${i <= rating ? 'display-star-filled' : 'display-star-empty'}">${starChar}</span>`;
+            }
+            return starsHtml;
+        }
+        // --- END DISPLAY & UI HELPERS ---
+
+        // --- MODAL CONTROL ---
+
+        /**
+         * Opens the reply modal, populates it with the target comment's data,
+         * and sets the comment ID for the PUT submission.
+         * @param {object} comment - The entire comment object being replied to.
+         */
+        function openModal(comment) {
+            // 1. Store the ID globally so handleAdminReply knows which comment to update
+            currentCommentId = comment.id; 
+
+            // 2. Populate the read-only sections of the modal with user comment details
+            document.getElementById('modalCommentId').textContent = comment.id;
+            document.getElementById('modalUserName').textContent = comment.author_name;
+            document.getElementById('modalUserComment').textContent = comment.comment_text;
+            
+            // 3. Pre-fill the textarea with the existing reply (for editing)
+            replyTextarea.value = comment.admin_reply_text || ''; 
+            
+            // 4. Show the modal
+            replyModal.classList.remove('hidden');
+            replyTextarea.focus();
+            displayModalMessage('', false);
+        }
+
+        /**
+         * Closes the reply modal and resets the global comment ID state.
+         */
+        function closeModal() {
+            replyModal.classList.add('hidden');
+            currentCommentId = null; // Important: Clear the ID when closing
+        }
+        
+        // --- DATA RENDERING ---
+        function renderComments(comments) {
+            commentsContainer.innerHTML = '';
+            commentCount.textContent = comments.length;
+
+            if (comments.length === 0) {
+                commentsContainer.innerHTML = '<p class="text-center text-gray-500 py-4 border rounded-lg bg-gray-800">No reviews found.</p>';
+                return;
+            }
+
+            // Reverse comments so newest is on top for admin view
+            comments.slice().reverse().forEach(comment => {
+                const commentDiv = document.createElement('div');
+                commentDiv.className = 'p-4 rounded-lg shadow-md comment-item'; // Class includes dark gray background
+                commentDiv.dataset.id = comment.id;
+                
+                // Determine the Reply button text/color based on existing reply
+                const hasReply = !!comment.admin_reply_text;
+                const replyButtonClasses = hasReply
+                    ? 'bg-orange-600 hover:bg-orange-700 text-white' // Already replied (orange)
+                    : 'bg-gray-600 hover:bg-gray-500 text-gray-100'; // No reply yet (gray)
+                const replyButtonText = hasReply ? 'Edit Reply' : 'Add Reply';
+
+
+                // --- Comment Structure with Reply Button ---
+                commentDiv.innerHTML = `
+                    <div class="flex-grow pr-4">
+                        <div class="flex items-center mb-1">
+                            <span class="font-bold text-lg text-white mr-4">${comment.author_name}</span>
+                            <span class="text-sm">${generateStars(comment.rating)}</span>
+                        </div>
+                        <p class="text-gray-300 text-sm whitespace-pre-wrap mt-2">${comment.comment_text}</p>
+                        <p class="text-xs text-gray-500 mt-1">Posted: ${comment.created_at}</p>
+
+                        <!-- Admin Reply Display -->
+                        ${hasReply ? `
+                            <div class="mt-4 p-3 rounded-lg bg-gray-700 border border-orange-500/50">
+                                <p class="font-semibold text-orange-400 mb-1">Admin Response:</p>
+                                <p class="text-gray-300 whitespace-pre-wrap">${comment.admin_reply_text}</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                    
+                    <!-- Control Buttons -->
+                    <div class="flex flex-col space-y-2 items-stretch ml-4">
+                        <button class="reply-btn ${replyButtonClasses} py-2 px-4 rounded-lg text-sm font-medium focus:outline-none transition duration-200" data-id="${comment.id}">
+                            ${replyButtonText}
+                        </button>
+                        <button class="delete-btn bg-red-600 text-white py-2 px-4 rounded-lg text-sm font-medium hover:bg-red-700 focus:outline-none" data-id="${comment.id}">
+                            Delete
+                        </button>
+                    </div>
+                `;
+                commentsContainer.appendChild(commentDiv);
+                
+                // Attach event listeners for delete and reply
+                commentDiv.querySelector('.delete-btn').addEventListener('click', handleDelete);
+                // Attach the openModal function, passing the full comment object
+                commentDiv.querySelector('.reply-btn').addEventListener('click', () => openModal(comment));
+            });
+        }
+
+
+        // --- API CALLS ---
+        async function fetchComments() {
+            commentsContainer.innerHTML = '<p class="text-center text-gray-500 py-4">Loading reviews...</p>';
+            try {
+                const response = await fetch(API_ENDPOINT, { method: 'GET', headers: { 'Accept': 'application/json' } });
+                const result = await response.json();
+
+                if (response.ok && result.success && Array.isArray(result.comments)) {
+                    renderComments(result.comments);
+                } else {
+                    displayMessage(`Error loading reviews: ${result.error || response.statusText || 'Server error'}`, true);
+                    renderComments([]); // Clear on error
+                }
+            } catch (error) {
+                displayMessage('Network error: Could not connect to the API. Check the XAMPP server.', true);
+                renderComments([]); // Clear on error
+            }
+        }
+
+        async function handleDelete(event) {
+            const button = event.currentTarget;
+            const commentId = button.dataset.id;
+            
+            // NOTE: Using window.confirm() here as a security/confirmation measure for destructive actions.
+            if (!confirm(`CONFIRM DELETION:\n\nAre you sure you want to permanently delete this comment?\nID: ${commentId}`)) {
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = 'Deleting...';
+            displayMessage('', false);
+
+            try {
+                const response = await fetch(`${API_ENDPOINT}?id=${commentId}`, { 
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    displayMessage(result.message);
+                    fetchComments(); // Refresh the list
+                } else {
+                    displayMessage(`Failed to delete: ${result.error || response.statusText || 'Server error.'}`, true);
+                }
+
+            } catch (error) {
+                displayMessage('Network error: Could not complete deletion request.', true);
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Delete';
+            }
+        }
+        
+        async function handleAdminReply(event) {
+            event.preventDefault();
+
+            if (!currentCommentId) {
+                displayModalMessage('Error: No comment ID selected.', true);
+                return;
+            }
+
+            modalSubmitButton.disabled = true;
+            modalSubmitButton.textContent = 'Saving...';
+            displayModalMessage('');
+
+            // Get and trim the input text (allows empty string for deleting a reply)
+            const admin_reply_text = replyTextarea.value.trim();
+            
+            try {
+                // IMPORTANT: Send the ID and the new reply text using the PUT method
+                const response = await fetch(API_ENDPOINT, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        id: currentCommentId, 
+                        admin_reply_text: admin_reply_text 
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    displayModalMessage(result.message);
+                    fetchComments(); // Refresh the list to show the new reply
+                    // Close modal after a short delay for the user to read the success message
+                    setTimeout(closeModal, 1200); 
+                } else {
+                    displayModalMessage(`Failed to save reply: ${result.error || response.statusText}`, true);
+                }
+
+            } catch (error) {
+                displayModalMessage('Network error: Could not save admin reply.', true);
+            } finally {
+                modalSubmitButton.disabled = false;
+                modalSubmitButton.textContent = 'Save Reply';
+            }
+        }
+        
+        // --- Initialization ---
+        // Attach event listener to the reply form
+        replyForm.addEventListener('submit', handleAdminReply);
+        // Note: fetchComments() is called after successful login in attemptLogin()
+    </script>
+</body>
+</html>
